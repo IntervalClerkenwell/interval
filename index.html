@@ -372,8 +372,13 @@
   .a-cap .q{color:#6b6760}
   .a-empty{padding:10px 0 40px}
 
-  /* Overview. The words in the site's own measure, then the photographs
-     of the work installed here, one at a time. */
+  /* Overview. The words on the left in the site's own measure, and
+     beside them the photographs of the work installed here, one at a
+     time. The photographs take what is left of the row, so they are
+     smaller than the page and the two are read together. On a narrow
+     screen there is no beside, and the photographs follow the words. */
+  .a-over{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+  .a-over.solo{grid-template-columns:minmax(0,540px)}
   .a-bio{max-width:540px}
   .a-bio p{font-size:13px;line-height:1.6;margin-bottom:16px;text-align:justify;hyphens:auto}
   .a-shown{margin-top:30px}
@@ -381,7 +386,10 @@
   .a-shown div{font-size:13px;line-height:1.7;margin-bottom:10px}
   .a-shown a{border-bottom:1px solid #111}
   .a-shown span{color:#6b6760}
-  .a-slides{max-width:880px;margin:clamp(34px,4vw,48px) 0 0}
+  /* Nudged down by the difference between a line of text's height and
+     its letters, so the top of the photograph meets the top of the
+     first line of words and not the air above it. */
+  .a-slides{margin:5px 0 0}
   .a-slide{display:block;width:100%;background:none;border:0;padding:0;cursor:zoom-in}
   .a-slide img{width:100%;aspect-ratio:3/2;object-fit:contain}
   .a-ctl{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:6px;min-height:44px}
@@ -428,7 +436,11 @@
      page is public. */
   a.a-x{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
-  @media(max-width:1000px){.a-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}}
+  @media(max-width:1000px){
+    .a-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
+    .a-over{grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,44px)}
+    .a-slides{margin:0;max-width:720px}
+  }
   @media(max-width:720px){
     .a-names{columns:1}
     .a-names a{font-size:14px;padding:11px 0}
@@ -1796,14 +1808,14 @@ var G=[{n:"Interval",a:"73 Compton Street, EC1V 0BN",h:"Wed \u2013 Sat, 12 \u201
   }
   function overviewHtml(a){
     var paras=String(a.bio||'').split(/\n\s*\n/).map(function(t){return t.trim();}).filter(Boolean);
-    var h='<div class="a-bio">'+paras.map(function(t){return '<p>'+esc(t).replace(/\n/g,'<br>')+'</p>';}).join('');
+    var h='<div class="a-over'+(a.photos.length?'':' solo')+'"><div><div class="a-bio">'+paras.map(function(t){return '<p>'+esc(t).replace(/\n/g,'<br>')+'</p>';}).join('');
     if(a.shows.length){
       h+='<div class="a-shown"><h2 class="a-h">Exhibited at Interval</h2>'+a.shows.map(function(s){
         return '<div>'+(s.slug?'<a href="/exhibitions/'+esc(s.slug)+'">'+esc(s.title)+'</a>':esc(s.title))+
           (s.dates?'<br><span>'+esc(s.dates)+'</span>':'')+'</div>';
       }).join('')+'</div>';
     }
-    h+='</div>'+slideHtml(a);
+    h+='</div>';
     var L=a.links||{},foot=[];
     var out=function(url,text){return '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(text)+'<span class="sr-only"> (opens in a new tab)</span></a>';};
     if(L.website)foot.push(out(L.website,'Website'));
@@ -1811,7 +1823,7 @@ var G=[{n:"Interval",a:"73 Compton Street, EC1V 0BN",h:"Wed \u2013 Sat, 12 \u201
     if(L.gallery)foot.push(L.galleryUrl?out(L.galleryUrl,L.gallery):'<span>'+esc(L.gallery)+'</span>');
     (a.press||[]).forEach(function(x){foot.push(out(x.url,x.title));});
     if(foot.length)h+='<div class="a-foot">'+foot.join('')+'</div>';
-    return h;
+    return h+'</div>'+slideHtml(a)+'</div>';
   }
   function head(a){
     return '<a class="a-lab" href="/artists">← Artists</a><h1 class="a-title">'+esc(a.name)+'</h1>';
