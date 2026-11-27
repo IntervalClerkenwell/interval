@@ -19,7 +19,7 @@
    whoever is given one and ask search engines to leave them alone.
    ------------------------------------------------------------------ */
 
-const ARTISTS_LIVE = false;
+const ARTISTS_LIVE = true;
 
 const SITE = "https://interval-clerkenwell.art";
 const FEED = "https://interval-desk.netlify.app/api/artists/public";

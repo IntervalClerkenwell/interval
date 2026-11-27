@@ -568,11 +568,11 @@
         <li><a href="#events">Events</a></li>
       </ul>
     </div>
-    <!-- Hidden until the gallery says the Artists page is ready: the
-         page itself is at /artists meanwhile, for whoever is given the
-         address. The script at the foot of this file shows the link
-         when ARTISTS_LIVE is true. -->
-    <a href="/artists" id="nav-artists" hidden>Artists</a>
+    <!-- Public since 27 November 2026. ARTISTS_LIVE, in the script at
+         the foot of this file and in the artist edge function, is the
+         switch that takes it back out: set both false and put "hidden"
+         back on this link. -->
+    <a href="/artists" id="nav-artists">Artists</a>
     <a href="#about">About</a>
     <a href="#press">Press</a>
     <a href="#contact">Contact</a>
@@ -1708,7 +1708,7 @@ var G=[{n:"Interval",a:"73 Compton Street, EC1V 0BN",h:"Wed \u2013 Sat, 12 \u201
    the pages work for anybody given the address, and nothing on the site
    points at them: no menu item, no links from the exhibitions. */
 (function(){
-  var ARTISTS_LIVE=false;
+  var ARTISTS_LIVE=true;
   /* A laptop running the site beside a local desk talks to that one. */
   var DESK=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8899':'https://interval-desk.netlify.app';
   var FEED=DESK+'/api/artists/public',ENQUIRE=DESK+'/api/artist-enquire';
