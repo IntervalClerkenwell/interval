@@ -315,6 +315,125 @@
   .press .w{font-size:12px;line-height:1.5;color:#6b6760;margin-top:4px}
   @media(max-width:720px){.press{grid-template-columns:1fr 1fr}}
 
+  /* ---- Artists ------------------------------------------------------ */
+  /* The list of artists the gallery has shown, and a page for each. Like
+     an event, none of it is written into this file: the words, the
+     photographs and the works come from the gallery's desk, which is
+     where a profile is written and where the inventory says what is
+     available. Two sections serve all of it: the list, and one page
+     that is told which artist it is by its address.
+     No rules across the page anywhere here, on purpose: a heading is
+     underlined under its own words and nothing runs edge to edge. */
+  [data-page="artists"],[data-page="artist"]{max-width:none}
+  .a-wrap{max-width:880px;margin:0 auto}
+  .a-title{font-size:clamp(22px,2.4vw,26px);font-weight:400;letter-spacing:.06em;line-height:1.25}
+  [data-page="artists"] .a-title{margin-bottom:clamp(30px,4vw,44px)}
+  .a-h{font-size:10px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#6b6760;
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;margin-bottom:clamp(14px,2vw,24px)}
+  .a-names{list-style:none;columns:3;column-gap:40px;margin-bottom:clamp(30px,4vw,44px)}
+  .a-names li{break-inside:avoid}
+  .a-names a{display:block;font-size:16px;line-height:1.3;padding:11px 0}
+  .a-wait{font-size:13px;line-height:1.6;color:#6b6760}
+
+  /* One artist. Buttons that are really links in the page keep the
+     site's one way of saying "this can be pressed": a line under the
+     words. */
+  .a-lab,.a-tab{font:inherit;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6b6760;background:none;border:0;cursor:pointer}
+  .a-lab{display:inline-block;padding:12px 0}
+  .a-lab:hover,.a-tab:hover{color:#111;opacity:1}
+  [data-page="artist"] .a-title{margin-top:6px}
+  .a-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;margin:18px 0 clamp(30px,4vw,44px)}
+  .a-tabs{display:flex;gap:30px}
+  .a-tab{padding:16px 0 8px;border-bottom:1px solid transparent}
+  .a-tab[aria-selected="true"]{color:#111;border-bottom-color:#111}
+  .a-link{font:inherit;letter-spacing:inherit;font-size:13px;color:#111;background:none;border:0;border-bottom:1px solid #111;
+    padding:12px 0 2px;cursor:pointer;display:inline-block}
+  .a-link:hover{opacity:.6}
+  .a-bar .a-link{margin-bottom:9px}
+  .a-btn{font:inherit;letter-spacing:.085em;font-size:13px;color:#111;background:none;border:1px solid #111;padding:14px 30px;cursor:pointer;display:inline-block}
+  .a-btn:hover{background:#111;color:#faf8f3;opacity:1}
+
+  /* Works. Each sits in a square and rests on its floor, so a tall thin
+     work and a wide one in the same row keep their captions level. */
+  .a-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 44px}
+  .a-pic{display:block;width:100%;aspect-ratio:1/1;background:none;border:0;padding:0;cursor:zoom-in}
+  .a-pic img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+  .a-pic.none{cursor:default}
+  .a-cap{font-size:13px;line-height:1.6;padding-top:16px}
+  .a-cap .q{color:#6b6760}
+  .a-empty{text-align:center;padding:70px 0 40px}
+
+  /* Overview. The words in the site's own measure, then the photographs
+     of the work installed here, one at a time. */
+  .a-bio{max-width:620px;margin:0 auto}
+  .a-bio p{font-size:13px;line-height:1.7;margin-bottom:16px;text-align:justify;hyphens:auto}
+  .a-shown{margin-top:30px}
+  .a-shown .a-h{text-decoration:none;margin-bottom:6px}
+  .a-shown div{font-size:13px;line-height:1.7;margin-bottom:10px}
+  .a-shown a{border-bottom:1px solid #111}
+  .a-shown span{color:#6b6760}
+  .a-slides{max-width:880px;margin:clamp(34px,4vw,48px) auto 0}
+  .a-slide{display:block;width:100%;background:none;border:0;padding:0;cursor:zoom-in}
+  .a-slide img{width:100%;aspect-ratio:3/2;object-fit:contain}
+  .a-ctl{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:6px;min-height:44px}
+  .a-ctl .c{font-size:12px;line-height:1.5;color:#6b6760}
+  .a-ctl .n{display:flex;align-items:center;gap:4px;flex:0 0 auto;font-size:12px;letter-spacing:.12em;color:#6b6760}
+  .a-ctl button{font:inherit;font-size:24px;line-height:1;color:#111;background:none;border:0;width:44px;height:44px;padding:0;cursor:pointer}
+  .a-foot{max-width:620px;margin:44px auto 0;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:13px}
+  .a-foot a{border-bottom:1px solid #111}
+
+  /* The enquiry form borrows the mailing list form's fields, so the two
+     forms on the site are one form. A message is the one thing that
+     form never had. */
+  .a-enq{max-width:480px;margin:0 auto}
+  .a-enq .a-title{margin:10px 0 26px;font-size:22px}
+  .a-about{display:flex;gap:18px;align-items:center;margin-bottom:34px;font-size:13px;line-height:1.6}
+  .a-about img{width:72px;height:72px;object-fit:contain;flex:0 0 72px}
+  .a-about .q{color:#6b6760}
+  form.signup.a-form textarea{width:100%;font:inherit;letter-spacing:.085em;line-height:1.5;color:#111;background:none;border:0;
+    border-bottom:1px solid #948e82;border-radius:0;padding:7px 0;resize:vertical;min-height:96px}
+  form.signup.a-form textarea:focus{border-bottom-color:#111}
+  form.signup.a-form textarea:focus:not(:focus-visible){outline:none}
+  .a-enq .a-or{font-size:11px;line-height:1.8;color:#6b6760;margin-top:30px}
+  .a-enq .a-or a{color:#111;border-bottom:1px solid #111}
+  .a-thanks{text-align:center;padding:60px 0 30px;font-size:13px;line-height:1.9}
+  .a-thanks:focus{outline:none}
+
+  /* A work enlarged. Not the site's lightbox, because this one has
+     something to say under the picture and something to press. */
+  .av{position:fixed;inset:0;z-index:1000;background:rgba(17,17,17,.96);color:#faf8f3;display:none;flex-direction:column;
+    padding:14px clamp(10px,2.5vw,28px) clamp(22px,4vh,40px)}
+  .av.open{display:flex}
+  .av button{font:inherit;color:#faf8f3;background:none;border:0;cursor:pointer}
+  .av-top{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:12px;letter-spacing:.12em;color:#c9c4b8}
+  .av-close{font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 0 14px 24px}
+  .av-mid{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .av-mid img{flex:0 1 auto;min-width:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .av-arrow{flex:0 0 44px;width:44px;height:64px;font-size:34px;line-height:1;padding:0;opacity:.75}
+  .av-arrow:hover{opacity:1}
+  .av-cap{text-align:center;font-size:13px;line-height:1.7;padding-top:22px}
+  .av-cap .q{color:#c9c4b8}
+  .av-cap .a-link{color:#faf8f3;border-bottom-color:#faf8f3;margin-top:4px}
+
+  /* Where an artist is named on an exhibition's page, once the Artists
+     page is public. */
+  a.a-x{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+  @media(max-width:1000px){.a-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}}
+  @media(max-width:720px){
+    .a-names{columns:1}
+    .a-names a{font-size:17px}
+    .a-grid{grid-template-columns:minmax(0,1fr);gap:54px 0}
+    /* One to a row, there is no neighbour to keep level with, so the
+       picture takes the height it needs and no more. */
+    .a-pic{aspect-ratio:auto}
+    .a-pic img{height:auto}
+    .a-ctl{align-items:flex-start}
+    form.signup.a-form textarea{font-size:16px;padding:10px 0}
+    .av-mid{gap:2px}
+    .av-arrow{flex-basis:36px;width:36px}
+  }
+
   /* ---- Visit -------------------------------------------------------- */
   /* Three sections off one array: Galleries, Restaurants, Culture. The
      street plan is drawn, not embedded, so it carries the site's own type
@@ -446,6 +565,11 @@
         <li><a href="#events">Events</a></li>
       </ul>
     </div>
+    <!-- Hidden until the gallery says the Artists page is ready: the
+         page itself is at /artists meanwhile, for whoever is given the
+         address. The script at the foot of this file shows the link
+         when ARTISTS_LIVE is true. -->
+    <a href="/artists" id="nav-artists" hidden>Artists</a>
     <a href="#about">About</a>
     <a href="#press">Press</a>
     <a href="#contact">Contact</a>
@@ -794,6 +918,21 @@
 </article>
 
 
+<!-- Artists. Both sections are empty here and filled by the script at
+     the foot of the file, from the gallery's desk: the list, and one
+     page that serves every artist. -->
+<section data-page="artists">
+  <div class="a-wrap" id="a-list">
+    <h1 class="a-title">Exhibited Artists</h1>
+    <p class="a-wait">One moment&hellip;</p>
+  </div>
+</section>
+
+<section data-page="artist">
+  <div id="a-page"><p class="a-wait">One moment&hellip;</p></div>
+</section>
+
+
 <section data-page="visit">
   <h1 class="sr-only" id="v-line">Galleries near us</h1>
 
@@ -849,7 +988,12 @@
      with pushState and __route only ever says where the page began. */
   const pathRoute=()=>{
     const m=/^\/visit(?:\/(galleries|restaurants|pubs|culture))?\/?$/.exec(location.pathname);
-    return m?'visit-'+(m[1]||'galleries'):'';
+    if(m)return 'visit-'+(m[1]||'galleries');
+    /* Artists have real addresses too: /artists is the list,
+       /artists/<name> one artist, and /works or /enquire after the name
+       is which part of their page. */
+    const a=/^\/artists(?:\/([a-z0-9][a-z0-9-]*)(?:\/(works|enquire))?)?\/?$/.exec(location.pathname);
+    return a?(a[1]?'artist-'+a[1]+(a[2]?'/'+a[2]:''):'artists'):'';
   };
   const go=()=>{
     /* Ways in, in order of who wins. A hash is what the page has always
@@ -858,10 +1002,11 @@
        an edge function when it served the page. */
     const h=location.hash.slice(1)||pathRoute()||window.__route||'home';
     /* One page serves every event, and one serves every Visit section. */
-    const k=h.indexOf('event-')===0?'event':h.indexOf('visit')===0?'visit':h;
+    const k=h.indexOf('event-')===0?'event':h.indexOf('visit')===0?'visit':h.indexOf('artist-')===0?'artist':h;
     document.querySelectorAll('[data-page]').forEach(p=>p.classList.toggle('on',p.dataset.page===k));
     if(window.__events)window.__events(h);
     if(window.__visit)window.__visit(h);
+    if(window.__artists)window.__artists(h);
     scrollTo(0,0);
     close();
   };
@@ -873,7 +1018,7 @@
      section this page can simply show. The address still changes, so
      copying it or opening a link in a new tab gets the real one. */
   document.addEventListener('click',e=>{
-    const a=e.target.closest('a[href^="/visit"]');
+    const a=e.target.closest('a[href^="/visit"],a[href^="/artists"]');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
     e.preventDefault();
     history.pushState(null,'',a.getAttribute('href'));
@@ -1542,6 +1687,369 @@ var G=[{n:"Interval",a:"73 Compton Street, EC1V 0BN",h:"Wed \u2013 Sat, 12 \u201
   /* A phone opens on the map too, with the bigger numbers above; the
      button still gets you to the list. */
   setView('map');
+})();
+</script>
+
+<script>
+/* Artists. The list of artists the gallery has shown, and a page for
+   each: some words, the photographs of their work installed here, and
+   whichever of their works are available.
+
+   None of it is in this file. A profile is written in the gallery's
+   desk, and the works are whatever the desk's inventory calls
+   Available, so a work that sells leaves the page without anybody
+   editing the website. The desk answers only for profiles the gallery
+   has published, and never with a price.
+
+   ARTISTS_LIVE is the one switch for going public. While it is false
+   the pages work for anybody given the address, and nothing on the site
+   points at them: no menu item, no links from the exhibitions. */
+(function(){
+  var ARTISTS_LIVE=false;
+  /* A laptop running the site beside a local desk talks to that one. */
+  var DESK=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8899':'https://interval-desk.netlify.app';
+  var FEED=DESK+'/api/artists/public',ENQUIRE=DESK+'/api/artist-enquire';
+  var EMAIL='jacob@interval-clerkenwell.art';
+  var listEl=document.getElementById('a-list'),pageEl=document.getElementById('a-page');
+  if(!listEl||!pageEl)return;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var pic=function(id,size){return DESK+'/api/artist-image/'+(size||'web')+'/'+encodeURIComponent(id);};
+  /* Moving about inside the site: the address changes, the page does
+     not reload. `go` is the site's own router, above. */
+  function nav(path){history.pushState(null,'',path);go();}
+
+  var feed=null,asked=null;
+  function ask(){
+    if(feed)return Promise.resolve(feed);
+    if(!asked){
+      asked=fetch(FEED,{headers:{'accept':'application/json'}})
+        .then(function(r){if(!r.ok)throw new Error('no');return r.json();})
+        .then(function(d){feed=(d&&d.artists)||[];return feed;});
+      /* A failure is not kept, so coming back to the page asks again. */
+      asked['catch'](function(){asked=null;});
+    }
+    return asked;
+  }
+  var sorry='<p class="a-wait">We could not reach the gallery just now. Please try again in a moment, or write to <a class="a-link" href="mailto:'+EMAIL+'">'+EMAIL+'</a>.</p>';
+
+  /* ---------- the list ---------- */
+  /* The lists, in the order they are shown. The keys are the desk's. */
+  var LISTS=[['contemporary','Contemporary'],['c20','20th Century'],['c19','19th Century'],['old','Old Master and Medieval']];
+  function names(list){
+    return '<ul class="a-names">'+list.map(function(a){
+      return '<li><a href="/artists/'+esc(a.slug)+'">'+esc(a.name)+'</a></li>';
+    }).join('')+'</ul>';
+  }
+  function drawList(){
+    var h='<h1 class="a-title">Exhibited Artists</h1>';
+    if(!feed.length)h+='<p class="a-wait">The artists&rsquo; pages are on their way.</p>';
+    /* A list with nobody in it is not drawn, heading and all. Anything
+       the desk files under a list this page has not heard of is shown
+       with the contemporary artists rather than dropped. */
+    LISTS.forEach(function(l,i){
+      var who=feed.filter(function(a){return a.kind===l[0]||(i===0&&!LISTS.some(function(x){return x[0]===a.kind;}));});
+      if(who.length)h+='<h2 class="a-h">'+l[1]+'</h2>'+names(who);
+    });
+    listEl.innerHTML=h;
+  }
+
+  /* ---------- one artist ---------- */
+  var cur=null,tab='overview',slide=0,askWork=null;
+
+  function caption(w,q){
+    return '<div><em>'+esc(w.title||'Untitled')+'</em>'+(w.year?', '+esc(w.year):'')+'</div>'+
+      (w.medium?'<div class="'+q+'">'+esc(w.medium)+'</div>':'')+
+      (w.dimensions?'<div class="'+q+'">'+esc(w.dimensions)+'</div>':'');
+  }
+  function worksHtml(a){
+    if(!a.works.length){
+      return '<div class="a-empty"><a class="a-btn" href="/artists/'+esc(a.slug)+'/enquire">Enquire for available works</a></div>';
+    }
+    return '<div class="a-grid">'+a.works.map(function(w,i){
+      var im=w.image;
+      return '<div class="a-work">'+
+        (im?'<button type="button" class="a-pic" data-view="'+i+'" aria-label="Enlarge '+esc(w.title||'this work')+'">'+
+            '<img src="'+esc(pic(im.id))+'" alt="'+esc(a.name+', '+(w.title||'Untitled'))+'"'+
+            (im.w&&im.h?' width="'+im.w+'" height="'+im.h+'"':'')+' loading="lazy" decoding="async"></button>'
+           :'<div class="a-pic none"></div>')+
+        '<div class="a-cap">'+caption(w,'q')+
+        '<button type="button" class="a-link" data-enq="'+i+'">Enquire</button></div></div>';
+    }).join('')+'</div>';
+  }
+  function slideHtml(a){
+    var ps=a.photos;if(!ps.length)return '';
+    var p=ps[slide]||ps[0],many=ps.length>1;
+    return '<div class="a-slides">'+
+      '<button type="button" class="a-slide" data-photo aria-label="Enlarge this photograph">'+
+      '<img src="'+esc(p.src)+'" alt="'+esc(p.caption||a.name+' at Interval')+'" decoding="async"></button>'+
+      '<div class="a-ctl"><div class="c">'+esc(p.caption||'')+'</div>'+
+      (many?'<div class="n"><button type="button" data-step="-1" aria-label="Previous photograph">‹</button>'+
+        '<span>'+(slide+1)+' / '+ps.length+'</span>'+
+        '<button type="button" data-step="1" aria-label="Next photograph">›</button></div>':'')+
+      '</div></div>';
+  }
+  function overviewHtml(a){
+    var paras=String(a.bio||'').split(/\n\s*\n/).map(function(t){return t.trim();}).filter(Boolean);
+    var h='<div class="a-bio">'+paras.map(function(t){return '<p>'+esc(t).replace(/\n/g,'<br>')+'</p>';}).join('');
+    if(a.shows.length){
+      h+='<div class="a-shown"><h2 class="a-h">Exhibited at Interval</h2>'+a.shows.map(function(s){
+        return '<div>'+(s.slug?'<a href="/exhibitions/'+esc(s.slug)+'">'+esc(s.title)+'</a>':esc(s.title))+
+          (s.dates?'<br><span>'+esc(s.dates)+'</span>':'')+'</div>';
+      }).join('')+'</div>';
+    }
+    h+='</div>'+slideHtml(a);
+    var L=a.links||{},foot=[];
+    var out=function(url,text){return '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(text)+'<span class="sr-only"> (opens in a new tab)</span></a>';};
+    if(L.website)foot.push(out(L.website,'Website'));
+    if(L.instagram)foot.push(out('https://www.instagram.com/'+L.instagram+'/','Instagram'));
+    if(L.gallery)foot.push(L.galleryUrl?out(L.galleryUrl,L.gallery):'<span>'+esc(L.gallery)+'</span>');
+    (a.press||[]).forEach(function(x){foot.push(out(x.url,x.title));});
+    if(foot.length)h+='<div class="a-foot">'+foot.join('')+'</div>';
+    return h;
+  }
+  function head(a){
+    return '<a class="a-lab" href="/artists">← Artists</a><h1 class="a-title">'+esc(a.name)+'</h1>';
+  }
+  function drawArtist(){
+    var a=cur,base='/artists/'+esc(a.slug);
+    pageEl.innerHTML=head(a)+
+      '<div class="a-bar"><div class="a-tabs" role="tablist">'+
+        '<a class="a-tab" role="tab" aria-selected="'+(tab==='overview')+'" href="'+base+'">Overview</a>'+
+        '<a class="a-tab" role="tab" aria-selected="'+(tab==='works')+'" href="'+base+'/works">Works</a></div>'+
+        '<a class="a-link" href="'+base+'/enquire">Enquire</a></div>'+
+      '<div id="a-body">'+(tab==='works'?worksHtml(a):overviewHtml(a))+'</div>';
+    document.title=a.name+' · Interval';
+  }
+
+  /* ---------- the enquiry ---------- */
+  var opened=0;
+  function drawEnquiry(){
+    var a=cur,w=askWork,im=w&&w.image;
+    var subject='Enquiry: '+a.name+(w?', '+(w.title||'Untitled'):'');
+    pageEl.innerHTML='<div class="a-enq">'+
+      '<a class="a-lab" href="/artists/'+esc(a.slug)+(w?'/works':'')+'">← '+esc(a.name)+'</a>'+
+      '<h1 class="a-title">Enquire</h1>'+
+      '<div class="a-about">'+(im?'<img src="'+esc(pic(im.id,'thumb'))+'" alt="">':'')+
+        '<div>'+(w?'<div>'+esc(a.name)+'</div>'+'<div><em>'+esc(w.title||'Untitled')+'</em>'+(w.year?', '+esc(w.year):'')+'</div>'+
+          (w.medium?'<div class="q">'+esc(w.medium)+'</div>':'')
+          :'Works by '+esc(a.name))+'</div></div>'+
+      '<form class="signup a-form" id="aq-form" novalidate>'+
+        '<div class="field"><label for="aq-name">Name</label><input id="aq-name" type="text" autocomplete="name" maxlength="120" required></div>'+
+        '<div class="field"><label for="aq-email">Email address</label><input id="aq-email" type="email" autocomplete="email" maxlength="120" required></div>'+
+        '<div class="field"><label for="aq-phone">Telephone <span class="opt">(optional)</span></label><input id="aq-phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+44 7700 900123"></div>'+
+        '<div class="field"><label for="aq-based">Based in <span class="opt">(optional)</span></label><input id="aq-based" type="text" autocomplete="address-level2" maxlength="80" placeholder="London"></div>'+
+        '<div class="field"><label for="aq-message">Message</label><textarea id="aq-message" maxlength="1500" rows="4"></textarea></div>'+
+        '<div class="hp" aria-hidden="true"><label for="aq-xtra">Leave this field empty</label><input id="aq-xtra" type="text" tabindex="-1" autocomplete="off"></div>'+
+        /* Unticked, and it stays unticked unless they tick it. The words
+           are the ones the desk stores as what was agreed to: change one
+           and change the other (ENQUIRY_CONSENT_TEXT, artist-enquire.mjs). */
+        '<label class="tick"><input id="aq-consent" type="checkbox"><span>Keep me informed about Interval’s exhibitions and events. I understand I can unsubscribe at any time by replying to any email from the gallery.</span></label>'+
+        '<button id="aq-go" type="submit">Send enquiry</button>'+
+        '<div class="msg" id="aq-msg" role="status" aria-live="polite"></div>'+
+      '</form>'+
+      '<p class="a-or">Or write to <a href="mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'">'+EMAIL+'</a></p>'+
+      '<p class="a-or">Interval Clerkenwell Ltd is the controller of the details you give here. We use them to answer your enquiry, and to send you news from the gallery only if you tick the box.</p>'+
+      '</div>';
+    document.title='Enquire · '+a.name+' · Interval';
+    opened=Date.now();
+    document.getElementById('aq-form').addEventListener('submit',send);
+  }
+  function send(e){
+    e.preventDefault();
+    var a=cur,w=askWork,msg=document.getElementById('aq-msg'),btn=document.getElementById('aq-go');
+    var val=function(id){return (document.getElementById(id).value||'').trim();};
+    function fail(text,id){
+      msg.className='msg bad';msg.textContent=text;
+      var el=id&&document.getElementById(id);if(el)el.focus();
+    }
+    if(!val('aq-name'))return fail('Please give your name.','aq-name');
+    if(!val('aq-email'))return fail('Please give your email address.','aq-email');
+    btn.disabled=true;msg.className='msg';msg.textContent='Sending…';
+    fetch(ENQUIRE,{
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({
+        artist:a.slug,workId:w?w.id:'',
+        name:val('aq-name'),email:val('aq-email'),phone:val('aq-phone'),basedIn:val('aq-based'),
+        message:val('aq-message'),xtra:val('aq-xtra'),
+        consent:document.getElementById('aq-consent').checked===true,
+        t:Date.now()-opened
+      })
+    }).then(function(r){
+      return r.json()['catch'](function(){return {};}).then(function(d){return {ok:r.ok,body:d};});
+    }).then(function(res){
+      if(!res.ok||!res.body.ok){
+        btn.disabled=false;
+        var f=res.body.field;
+        return fail(res.body.error&&res.body.error!=='not-found'?res.body.error:'Something went wrong. Please try again, or email '+EMAIL+'.',
+          f==='name'?'aq-name':f==='email'?'aq-email':f==='phone'?'aq-phone':null);
+      }
+      pageEl.querySelector('.a-enq').innerHTML='<div class="a-thanks" tabindex="-1">Thank you. Your enquiry has been received<br>and Jacob will reply personally.<br>'+
+        '<a class="a-link" href="/artists/'+esc(a.slug)+'">Back to '+esc(a.name)+'</a></div>';
+      /* Focus is what tells a screen reader the form is done, since the
+         live region went with the form. */
+      pageEl.querySelector('.a-thanks').focus();
+      scrollTo(0,0);
+    })['catch'](function(){
+      btn.disabled=false;
+      fail('We could not reach the gallery just now. Please try again, or email '+EMAIL+'.');
+    });
+  }
+
+  /* ---------- a work, or a photograph, enlarged ---------- */
+  var av=document.createElement('div');av.className='av';
+  av.setAttribute('role','dialog');av.setAttribute('aria-modal','true');av.setAttribute('aria-label','Enlarged view');
+  av.innerHTML='<div class="av-top"><span class="av-count"></span><button type="button" class="av-close">Close</button></div>'+
+    '<div class="av-mid"><button type="button" class="av-arrow" data-d="-1" aria-label="Previous">‹</button>'+
+    '<img alt=""><button type="button" class="av-arrow" data-d="1" aria-label="Next">›</button></div>'+
+    '<div class="av-cap"></div>';
+  document.body.appendChild(av);
+  var avImg=av.querySelector('img'),avCap=av.querySelector('.av-cap'),avCount=av.querySelector('.av-count');
+  var set=[],at=0,kind='',back=null;
+  function show(i){
+    at=(i+set.length)%set.length;
+    var x=set[at],many=set.length>1;
+    avImg.src=kind==='work'?pic(x.image.id):x.src;
+    avImg.alt=kind==='work'?(cur.name+', '+(x.title||'Untitled')):(x.caption||'');
+    avCount.textContent=many?(at+1)+' / '+set.length:'';
+    [].forEach.call(av.querySelectorAll('.av-arrow'),function(b){b.style.visibility=many?'':'hidden';});
+    avCap.innerHTML=kind==='work'
+      ?caption(x,'q')+'<button type="button" class="a-link" data-av-enq>Enquire about this work</button>'
+      :'<div class="q">'+esc(x.caption||'')+'</div>';
+  }
+  function openView(k,list,i,from){
+    kind=k;set=list;back=from||null;
+    av.classList.add('open');document.body.style.overflow='hidden';
+    show(i);
+    av.querySelector('.av-close').focus();
+  }
+  function shut(){
+    if(!av.classList.contains('open'))return;
+    av.classList.remove('open');document.body.style.overflow='';
+    avImg.removeAttribute('src');
+    if(back&&document.contains(back))back.focus();
+  }
+  av.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest('.av-close'))return shut();
+    var arrow=t.closest('.av-arrow');
+    if(arrow)return show(at+Number(arrow.getAttribute('data-d')));
+    if(t.closest('[data-av-enq]')){askWork=set[at];shut();return nav('/artists/'+cur.slug+'/enquire');}
+    if(t===avImg)return show(at+1);
+    /* Anywhere that is not the picture, its caption or a button. */
+    if(!t.closest('.av-cap'))shut();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!av.classList.contains('open'))return;
+    if(e.key==='Escape')shut();
+    else if(e.key==='ArrowLeft')show(at-1);
+    else if(e.key==='ArrowRight')show(at+1);
+    else if(e.key==='Tab'){
+      /* Kept inside while it is open: behind it is a page nobody can see. */
+      var f=[].filter.call(av.querySelectorAll('button'),function(b){return b.style.visibility!=='hidden';});
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  function swipe(el,fn){
+    var x0=null;
+    el.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    el.addEventListener('touchend',function(e){
+      if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+      if(Math.abs(dx)>40)fn(dx<0?1:-1);
+    });
+  }
+  swipe(av,function(d){show(at+d);});
+  swipe(pageEl,function(d){
+    if(!cur||tab!=='overview'||cur.photos.length<2||!document.querySelector('.a-slides'))return;
+    step(d);
+  });
+  function step(d){
+    slide=(slide+d+cur.photos.length)%cur.photos.length;
+    var box=pageEl.querySelector('.a-slides');
+    if(box)box.outerHTML=slideHtml(cur);
+  }
+
+  /* One listener for the whole page, since the page is redrawn. */
+  pageEl.addEventListener('click',function(e){
+    if(!cur)return;
+    var t=e.target,b;
+    if((b=t.closest('[data-view]'))){
+      var withPics=cur.works.filter(function(w){return w.image;});
+      return openView('work',withPics,withPics.indexOf(cur.works[Number(b.getAttribute('data-view'))]),b);
+    }
+    if((b=t.closest('[data-enq]'))){askWork=cur.works[Number(b.getAttribute('data-enq'))];return nav('/artists/'+cur.slug+'/enquire');}
+    if((b=t.closest('[data-step]')))return step(Number(b.getAttribute('data-step')));
+    if((b=t.closest('[data-photo]')))return openView('photo',cur.photos,slide,b);
+    /* The general Enquire, as opposed to one work's. */
+    if((b=t.closest('a[href$="/enquire"]')))askWork=null;
+  });
+
+  /* ---------- the route ---------- */
+  window.__artists=function(h){
+    shut();
+    var isList=h==='artists',isOne=h.indexOf('artist-')===0;
+    if(!isList&&!isOne)return;
+    if(isList){
+      document.title='Artists · Interval';
+      if(feed)return drawList();
+      return ask().then(drawList)['catch'](function(){
+        listEl.innerHTML='<h1 class="a-title">Exhibited Artists</h1>'+sorry;
+      });
+    }
+    var bits=h.slice(7).split('/'),slug=bits[0],part=bits[1]||'';
+    var paint=function(){
+      var a=feed.filter(function(x){return x.slug===slug;})[0];
+      if(!a){
+        cur=null;
+        pageEl.innerHTML='<a class="a-lab" href="/artists">← Artists</a><p class="a-wait">That page is not here. The artists the gallery has shown are <a class="a-link" href="/artists">listed here</a>.</p>';
+        return;
+      }
+      if(!cur||cur.slug!==a.slug){slide=0;askWork=null;}
+      cur=a;
+      /* A work chosen before a reload is no longer in hand; the enquiry
+         is then about the artist. One that has since sold is dropped the
+         same way. */
+      if(askWork&&a.works.indexOf(askWork)===-1)askWork=null;
+      if(part==='enquire')return drawEnquiry();
+      tab=part==='works'?'works':'overview';
+      drawArtist();
+    };
+    if(feed)return paint();
+    pageEl.innerHTML='<p class="a-wait">One moment…</p>';
+    ask().then(paint)['catch'](function(){pageEl.innerHTML='<a class="a-lab" href="/artists">← Artists</a>'+sorry;});
+  };
+
+  /* ---------- going public ---------- */
+  if(ARTISTS_LIVE){
+    var link=document.getElementById('nav-artists');if(link)link.hidden=false;
+    /* Where a published artist is named in an exhibition's heading or
+       text, the first mention becomes a way to their page. Done after
+       the page has settled, and only to text: nothing already a link,
+       and nothing inside a caption's markup, is touched. */
+    var linkNames=function(){
+      ask().then(function(list){
+        [].forEach.call(document.querySelectorAll('main article[data-page]'),function(art){
+          if(/^(mailing-list|event|contact|about)$/.test(art.getAttribute('data-page')))return;
+          list.forEach(function(a){
+            var walker=document.createTreeWalker(art,NodeFilter.SHOW_TEXT,null),node;
+            while((node=walker.nextNode())){
+              if(node.parentNode.closest('a,button,script'))continue;
+              var i=node.nodeValue.indexOf(a.name);
+              if(i===-1)continue;
+              var rest=node.splitText(i);rest.splitText(a.name.length);
+              var el=document.createElement('a');el.className='a-x';el.href='/artists/'+a.slug;
+              rest.parentNode.replaceChild(el,rest);el.appendChild(rest);
+              break;
+            }
+          });
+        });
+      })['catch'](function(){});
+    };
+    if(document.readyState==='complete')linkNames();else addEventListener('load',linkNames);
+  }
 })();
 </script>
 

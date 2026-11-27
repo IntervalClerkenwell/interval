@@ -43,6 +43,18 @@
   path = "/exhibitions/*"
   function = "exhibition"
 
+# Artists: /artists is the list and /artists/<name> one artist, with
+# /works or /enquire after the name for the parts of their page. The
+# edge function serves the same single page with the artist's own name
+# in the head; the page then draws itself from the gallery's desk.
+[[edge_functions]]
+  path = "/artists"
+  function = "artist"
+
+[[edge_functions]]
+  path = "/artists/*"
+  function = "artist"
+
 # Photographs are written once under a name that includes the exhibition,
 # and are replaced by adding a new file rather than overwriting an old one.
 # Netlify's default is "max-age=0, must-revalidate", which made a returning
