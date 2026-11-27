@@ -1742,7 +1742,12 @@ var G=[{n:"Interval",a:"73 Compton Street, EC1V 0BN",h:"Wed \u2013 Sat, 12 \u201
     if(!asked){
       asked=fetch(FEED,{headers:{'accept':'application/json'}})
         .then(function(r){if(!r.ok)throw new Error('no');return r.json();})
-        .then(function(d){feed=(d&&d.artists)||[];return feed;});
+        .then(function(d){
+          feed=(d&&d.artists)||[];
+          /* The headings are the gallery's own, sent with the artists. */
+          if(d&&d.lists&&d.lists.length)LISTS=d.lists.map(function(l){return [l.key,l.name];});
+          return feed;
+        });
       /* A failure is not kept, so coming back to the page asks again. */
       asked['catch'](function(){asked=null;});
     }
@@ -1751,8 +1756,10 @@ var G=[{n:"Interval",a:"73 Compton Street, EC1V 0BN",h:"Wed \u2013 Sat, 12 \u201
   var sorry='<p class="a-wait">We could not reach the gallery just now. Please try again in a moment, or write to <a class="a-link" href="mailto:'+EMAIL+'">'+EMAIL+'</a>.</p>';
 
   /* ---------- the list ---------- */
-  /* The lists, in the order they are shown. The keys are the desk's. */
-  var LISTS=[['contemporary','Contemporary'],['c20','20th Century'],['c19','19th Century'],['old','Old Master and Medieval']];
+  /* The lists, in the order they are shown. The desk sends its own with
+     the artists, since the gallery can rename, add and reorder them
+     there; these stand only until it has answered. */
+  var LISTS=[['contemporary','Contemporary'],['c20','20th Century'],['c19','19th Century'],['oldmaster','Old Master'],['medieval','Medieval']];
   function names(list){
     return '<ul class="a-names">'+list.map(function(a){
       return '<li><a href="/artists/'+esc(a.slug)+'">'+esc(a.name)+'</a></li>';
@@ -1766,7 +1773,7 @@ var G=[{n:"Interval",a:"73 Compton Street, EC1V 0BN",h:"Wed \u2013 Sat, 12 \u201
        with the contemporary artists rather than dropped. */
     LISTS.forEach(function(l,i){
       var who=feed.filter(function(a){return a.kind===l[0]||(i===0&&!LISTS.some(function(x){return x[0]===a.kind;}));});
-      if(who.length)h+='<h2 class="a-h">'+l[1]+'</h2>'+names(who);
+      if(who.length)h+='<h2 class="a-h">'+esc(l[1])+'</h2>'+names(who);
     });
     listEl.innerHTML=h;
   }
